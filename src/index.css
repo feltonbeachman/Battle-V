@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: #0e0e10;
+    color: #ebeff2;
+    font-family: "DotGothic16", "VT323", ui-monospace, monospace;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+    letter-spacing: 0.04em;
+  }
+}
+
+.font-display {
+  font-family: "VT323", "DotGothic16", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+}
+
+.font-tabular {
+  font-family: "VT323", "DotGothic16", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.kf-pixel {
+  font-family: "DotGothic16", "VT323", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.kf-tall {
+  font-family: "VT323", "DotGothic16", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.09em;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Sharp 1px PS1 pixel-line text shadow */
+.kf-text-shadow,
+.hud-text-shadow {
+  text-shadow:
+    1px 1px 0 #090a0c,
+    2px 2px 0 rgba(8, 9, 12, 0.82);
+}
+
+/* King's Field III front-and-center floating pixel-line dialogue text */
+.kf-dialogue-text {
+  font-family: "DotGothic16", "VT323", ui-monospace, monospace;
+  color: #f0f3f6;
+  line-height: 1.72;
+  letter-spacing: 0.05em;
+  text-shadow:
+    2px 2px 0 #07080a,
+    -1px -1px 0 rgba(0, 0, 0, 0.65),
+    1px -1px 0 rgba(0, 0, 0, 0.55),
+    -1px 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* King's Field III PS1 translucent beveled stone panel (ZERO backdrop-filter) */
+.kf-window,
+.dos-panel {
+  background-color: rgba(108, 113, 119, 0.6);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 3px,
+      rgba(0, 0, 0, 0.045) 3px,
+      rgba(0, 0, 0, 0.045) 6px
+    );
+  border-top: 2px solid rgba(214, 220, 226, 0.68);
+  border-left: 2px solid rgba(196, 202, 208, 0.58);
+  border-right: 2px solid rgba(30, 33, 38, 0.88);
+  border-bottom: 2px solid rgba(22, 25, 30, 0.92);
+  box-shadow:
+    inset 1px 1px 0 rgba(235, 240, 244, 0.28),
+    inset -1px -1px 0 rgba(18, 20, 24, 0.62),
+    2px 2px 0 rgba(0, 0, 0, 0.52);
+  color: #edf1f5;
+}
+
+/* Slightly denser translucent stone variant for readable overlays */
+.kf-window-solid {
+  background-color: rgba(94, 99, 105, 0.78);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 3px,
+      rgba(0, 0, 0, 0.045) 3px,
+      rgba(0, 0, 0, 0.045) 6px
+    );
+  border-top: 2px solid rgba(214, 220, 226, 0.68);
+  border-left: 2px solid rgba(196, 202, 208, 0.58);
+  border-right: 2px solid rgba(30, 33, 38, 0.88);
+  border-bottom: 2px solid rgba(22, 25, 30, 0.92);
+  box-shadow:
+    inset 1px 1px 0 rgba(235, 240, 244, 0.28),
+    inset -1px -1px 0 rgba(18, 20, 24, 0.62),
+    2px 2px 0 rgba(0, 0, 0, 0.58);
+  color: #edf1f5;
+}
+
+/* King's Field III beveled stone command row (unselected periwinkle-slate / selected white) */
+.kf-btn {
+  background-color: rgba(108, 113, 119, 0.58);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px
+    );
+  border-top: 2px solid rgba(206, 212, 218, 0.62);
+  border-left: 2px solid rgba(188, 194, 200, 0.52);
+  border-right: 2px solid rgba(32, 35, 40, 0.85);
+  border-bottom: 2px solid rgba(22, 25, 30, 0.9);
+  box-shadow:
+    inset 1px 1px 0 rgba(235, 240, 244, 0.24),
+    inset -1px -1px 0 rgba(16, 18, 22, 0.55);
+  color: #8fa2de;
+  text-shadow: 1px 1px 0 #10131c;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.kf-btn:hover,
+.kf-btn-active {
+  background-color: rgba(128, 134, 140, 0.72);
+  border-top-color: rgba(240, 244, 248, 0.85);
+  border-left-color: rgba(228, 234, 240, 0.76);
+  color: #f4f7fa;
+  text-shadow: 1px 1px 0 #090a0d;
+}
+
+/* Selected item highlight outline matching KF3 BUY list */
+.kf-row-selected {
+  border: 1px solid rgba(238, 242, 246, 0.88);
+  background-color: rgba(145, 152, 160, 0.34);
+  color: #f5f8fa;
+}
+
+.kf-row {
+  border: 1px solid transparent;
+  color: #d6dce3;
+}
+
+.kf-row:hover {
+  border: 1px solid rgba(224, 230, 236, 0.65);
+  background-color: rgba(135, 142, 150, 0.24);
+  color: #f5f8fa;
+}
+
+/* Recessed HP/MP bar groove inside KF3 HUD box */
+.kf-bar-track {
+  background-color: rgba(24, 26, 30, 0.85);
+  border-top: 1px solid rgba(18, 20, 24, 0.95);
+  border-left: 1px solid rgba(18, 20, 24, 0.95);
+  border-right: 1px solid rgba(212, 218, 224, 0.45);
+  border-bottom: 1px solid rgba(212, 218, 224, 0.45);
+}
+
+/* Legacy class compatibility remapped cleanly to KF3 stone aesthetic */
+.dos-card {
+  background-color: rgba(82, 87, 94, 0.65);
+  border: 1px solid rgba(196, 204, 212, 0.35);
+  box-shadow: inset 1px 1px 0 rgba(225, 232, 238, 0.16), inset -1px -1px 0 rgba(18, 20, 24, 0.55);
+  color: #e6ecf2;
+}
+
+.dos-card:hover {
+  border-color: rgba(235, 240, 246, 0.72);
+  background-color: rgba(102, 108, 116, 0.74);
+}
+
+.dos-btn,
+.dos-btn-sky,
+.dos-btn-crimson,
+.dos-btn-moss {
+  background-color: rgba(108, 114, 120, 0.68);
+  border-top: 2px solid rgba(216, 222, 228, 0.68);
+  border-left: 2px solid rgba(198, 204, 210, 0.56);
+  border-right: 2px solid rgba(28, 32, 36, 0.88);
+  border-bottom: 2px solid rgba(20, 24, 28, 0.92);
+  color: #eef2f6;
+  text-shadow: 1px 1px 0 #0a0c10;
+  transition: background-color 80ms ease, filter 80ms ease;
+}
+
+.dos-btn:hover,
+.dos-btn-sky:hover,
+.dos-btn-crimson:hover,
+.dos-btn-moss:hover {
+  background-color: rgba(132, 138, 146, 0.78);
+  color: #ffffff;
+}
+
+.dos-btn-crimson {
+  background-color: rgba(132, 42, 46, 0.74);
+}
+
+.dos-btn-moss {
+  background-color: rgba(54, 96, 62, 0.74);
+}
+
+.dos-btn-sky {
+  background-color: rgba(56, 78, 116, 0.74);
+}
+
+.dos-stroke {
+  text-shadow: 2px 2px 0 #08090c;
+}
+
+.dos-title,
+.vargada-title-minimal,
+.psx-title-logo {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-weight: 900;
+  background: linear-gradient(180deg, #f2f4f7 0%, #c8cfd8 42%, #86909e 54%, #d6dce4 74%, #6a7280 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 #0a0b0e) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.95));
+  letter-spacing: 0.14em;
+}
+
+.dos-rare-slot {
+  border-color: rgba(235, 212, 138, 0.85) !important;
+}
+
+@keyframes chaserPulse {
+  0%,
+  100% {
+    background-color: rgba(118, 26, 32, 0.76);
+    border-color: rgba(226, 198, 140, 0.8);
+  }
+  50% {
+    background-color: rgba(164, 34, 44, 0.86);
+    border-color: rgba(255, 224, 178, 0.92);
+  }
+}
+
+.chaser-alert-pulse {
+  animation: chaserPulse 0.85s ease-in-out infinite;
+}
